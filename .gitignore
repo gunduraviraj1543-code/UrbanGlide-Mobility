@@ -4,3 +4,9 @@
 **/.classpath
 **/.project
 *.log
+/.metadata/
+# Local configuration and secrets
+**/application-local.properties
+**/application-secret.properties
+.env
+.env.*

@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Auth Service (local OTP)",
+            "request": "launch",
+            "mainClass": "com.urbanglide.auth.AuthServiceApplication",
+            "projectName": "auth-service",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "local"
+            }
+        }
+    ]
+}

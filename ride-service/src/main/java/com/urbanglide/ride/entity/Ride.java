@@ -1,3 +1,4 @@
+
 package com.urbanglide.ride.entity;
 
 import jakarta.persistence.*;
@@ -26,21 +27,22 @@ public class Ride {
     private String otp;
 
     private Long driverId;
+    @Column(length = 500)
+    private String cancellationReason;
+    private Double pickupLatitude;
+    private Double pickupLongitude;
+    private Double dropLatitude;
+    private Double dropLongitude;
+
+    private Double originalFare = 0.0;
+    private Double discountAmount = 0.0;
+    private Double finalFare = 0.0;
+    private Long subscriptionId;
+    private String passCode;
+    private Double distanceKm;
+    private String vehicleType;
 
     public Ride() {
-    }
-
-    public Ride(Long id, String username, String pickupLocation,
-                String dropLocation, String status, String otp,
-                Long driverId) {
-
-        this.id = id;
-        this.username = username;
-        this.pickupLocation = pickupLocation;
-        this.dropLocation = dropLocation;
-        this.status = status;
-        this.otp = otp;
-        this.driverId = driverId;
     }
 
     public Long getId() {
@@ -97,5 +99,101 @@ public class Ride {
 
     public void setDriverId(Long driverId) {
         this.driverId = driverId;
+    }
+
+    public String getCancellationReason() {
+        return cancellationReason;
+    }
+
+    public void setCancellationReason(String cancellationReason) {
+        this.cancellationReason = cancellationReason;
+    }
+
+    public Double getPickupLatitude() {
+        return pickupLatitude;
+    }
+
+    public void setPickupLatitude(Double pickupLatitude) {
+        this.pickupLatitude = pickupLatitude;
+    }
+
+    public Double getPickupLongitude() {
+        return pickupLongitude;
+    }
+
+    public void setPickupLongitude(Double pickupLongitude) {
+        this.pickupLongitude = pickupLongitude;
+    }
+
+    public Double getDropLatitude() {
+        return dropLatitude;
+    }
+
+    public void setDropLatitude(Double dropLatitude) {
+        this.dropLatitude = dropLatitude;
+    }
+
+    public Double getDropLongitude() {
+        return dropLongitude;
+    }
+
+    public void setDropLongitude(Double dropLongitude) {
+        this.dropLongitude = dropLongitude;
+    }
+
+    public Double getOriginalFare() {
+        return originalFare;
+    }
+
+    public void setOriginalFare(Double originalFare) {
+        this.originalFare = originalFare;
+    }
+
+    public Double getDiscountAmount() {
+        return discountAmount;
+    }
+
+    public void setDiscountAmount(Double discountAmount) {
+        this.discountAmount = discountAmount;
+    }
+
+    public Double getFinalFare() {
+        return finalFare;
+    }
+
+    public void setFinalFare(Double finalFare) {
+        this.finalFare = finalFare;
+    }
+
+    public Long getSubscriptionId() {
+        return subscriptionId;
+    }
+
+    public void setSubscriptionId(Long subscriptionId) {
+        this.subscriptionId = subscriptionId;
+    }
+
+    public String getPassCode() {
+        return passCode;
+    }
+
+    public void setPassCode(String passCode) {
+        this.passCode = passCode;
+    }
+
+    public Double getDistanceKm() {
+        return distanceKm;
+    }
+
+    public void setDistanceKm(Double distanceKm) {
+        this.distanceKm = distanceKm;
+    }
+
+    public String getVehicleType() {
+        return vehicleType;
+    }
+
+    public void setVehicleType(String vehicleType) {
+        this.vehicleType = vehicleType;
     }
 }

@@ -6,6 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.urbanglide.ride.entity.Ride;
+import com.urbanglide.ride.service.PassApplicationRequest;
+import com.urbanglide.ride.service.RideCancellationRequest;
 import com.urbanglide.ride.service.RideService;
 
 @RestController
@@ -33,6 +35,13 @@ public class RideController {
         return ResponseEntity.ok(rideService.getRideById(id));
     }
 
+    @PostMapping("/{id}/apply-pass")
+    public ResponseEntity<Ride> applyPass(
+            @PathVariable Long id,
+            @RequestBody PassApplicationRequest request) {
+        return ResponseEntity.ok(rideService.applyPass(id, request));
+    }
+
     @PutMapping("/{id}/status")
     public ResponseEntity<Ride> updateRideStatus(
             @PathVariable Long id,
@@ -41,6 +50,13 @@ public class RideController {
         return ResponseEntity.ok(
                 rideService.updateRideStatus(id, status)
         );
+    }
+
+    @PutMapping("/{id}/cancel")
+    public ResponseEntity<Ride> cancelRide(
+            @PathVariable Long id,
+            @RequestBody RideCancellationRequest request) {
+        return ResponseEntity.ok(rideService.cancelRide(id, request));
     }
 
     @PostMapping("/{id}/verify-otp")
